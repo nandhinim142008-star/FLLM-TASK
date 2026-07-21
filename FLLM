@@ -1,0 +1,34 @@
+import math
+
+# Step 1: Input sentence
+text = input("Enter your text: ")
+
+# Step 2: Tokenization
+words = text.split()
+print("\nWords:", words)
+
+# Step 3: Assign token IDs
+vocabulary = {}
+for index, word in enumerate(words):
+    if word not in vocabulary:
+        vocabulary[word] = index + 10
+
+print("Token IDs:", vocabulary)
+
+# Step 4: Attention Scores
+attention_scores = [(index + 1) * 4 for index in range(len(words))]
+print("Attention Scores:", attention_scores)
+
+# Step 5: Softmax Probabilities
+exponential_values = [math.exp(value) for value in attention_scores]
+sum_values = sum(exponential_values)
+attention_probabilities = [
+    round(value / sum_values, 3) for value in exponential_values
+]
+
+print("Attention Probabilities:", attention_probabilities)
+
+# Step 6: Transformer Output
+print("\nTransformer Output:")
+for word, probability in zip(words, attention_probabilities):
+    print(word, "->", probability)
